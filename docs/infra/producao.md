@@ -105,6 +105,12 @@ docker compose --profile prod down -v
 > [!CAUTION]
 > Apaga os volumes `postgres_data` **e** `uploads_data`: todo o banco e todas as fotos enviadas. Só rode com um backup recente em mãos.
 
-## Credenciais padrão
+## Administrador inicial
 
-As migrações criam o administrador `admin@gmail.com` com senha `admin123`. A senha é pública: troque-a logo após o primeiro deploy, na tela **Meu Perfil** (`/perfil`).
+O administrador inicial não é criado com senha fixa nas migrações. Defina `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` no `.env` da VM e execute:
+
+```bash
+docker compose --profile prod exec backend bun run seed
+```
+
+Em `NODE_ENV=production`, o seeder cria apenas o administrador e as categorias/subtipos oficiais, sem inserir produtos de exemplo. Depois do primeiro acesso, você pode alterar a senha na tela **Meu Perfil** (`/perfil`).

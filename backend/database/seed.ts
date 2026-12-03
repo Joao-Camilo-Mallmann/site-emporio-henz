@@ -2,13 +2,25 @@ import { sql } from "@/config/database";
 import { env } from "@/config/env";
 import { seedProducts } from "./seed-products";
 
-const ADMIN_EMAIL = "admin@gmail.com";
+const DEFAULT_ADMIN_EMAIL = "admin@gmail.com";
 
-export async function seedAdmin() {
+function resolveAdminCredentials(): { email: string; passwordPlain: string } {
+  const email = process.env.SEED_ADMIN_EMAIL?.trim() || DEFAULT_ADMIN_EMAIL;
+  const passwordPlain = process.env.SEED_ADMIN_PASSWORD?.trim();
+
+  if (!passwordPlain) {
+    throw new Error(
+      "SEED_ADMIN_PASSWORD não definido. Configure-o no .env antes de executar o seed.",
+    );
+  }
+
+  return { email, passwordPlain };
+}
+
+export async function seedAdmin(): Promise<string> {
   console.log("🌱 Executando seeder do Administrador Padrão...");
 
-  const email = ADMIN_EMAIL;
-  const passwordPlain = "admin123";
+  const { email, passwordPlain } = resolveAdminCredentials();
   const role = 3; // Administrador
   const fullName = "Administrador Geral";
   const phone = "(51) 99999-9999";
@@ -63,6 +75,7 @@ export async function seedAdmin() {
     }
 
     console.log(`✓ Seeder de admin concluído com sucesso: ${email} (${fullName})`);
+    return email;
   } catch (error) {
     console.error("✗ Falha ao executar o seeder de admin:", error);
     throw error;
@@ -204,16 +217,15 @@ export async function seedCategoriesAndSubtypes() {
 }
 
 export async function runAllSeeds() {
-  await seedAdmin();
+  const adminEmail = await seedAdmin();
   await seedCategoriesAndSubtypes();
 
   // Produtos de exemplo só em desenvolvimento: o catálogo de produção é real.
-  // COMETADO PARA TESTAR
-  // if (env.NODE_ENV === "production") {
-  //   console.log("ℹ NODE_ENV=production: produtos de exemplo não foram criados.");
-  //   return;
-  // }
-  await seedProducts(ADMIN_EMAIL);
+  if (env.NODE_ENV === "production") {
+    console.log("ℹ NODE_ENV=production: produtos de exemplo não foram criados.");
+    return;
+  }
+  await seedProducts(adminEmail);
 }
 
 if (import.meta.main) {

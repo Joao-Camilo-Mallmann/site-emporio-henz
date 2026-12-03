@@ -12,11 +12,11 @@ A pasta [`bruno/`](./bruno/) é o contrato executável da API REST V1 do Empóri
    - `Docker`: `http://localhost/api/v1`
 5. Execute `Auth > Login`. O script pós-resposta armazena o JWT em `{{token}}`.
 
-Credenciais administrativas de desenvolvimento:
+Credenciais administrativas de desenvolvimento (definidas via `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` no `.env` ao rodar `bun run seed`):
 
 ```text
 admin@gmail.com
-admin123
+<SEED_ADMIN_PASSWORD>
 ```
 
 ## Permissões resumidas

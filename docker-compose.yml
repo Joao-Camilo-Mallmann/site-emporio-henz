@@ -65,6 +65,8 @@ services:
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       UPLOADS_DIR: /app/uploads
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@gmail.com}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
 
     # Fotos de produtos e amostras de variação (RNF02): arquivos no disco da VM,
     # fora do banco e da imagem do container, preservados entre deploys.
@@ -141,6 +143,8 @@ services:
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
       UPLOADS_DIR: /app/uploads
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@gmail.com}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
 
     ports:
       - "${BACKEND_PORT:-3001}:3001"

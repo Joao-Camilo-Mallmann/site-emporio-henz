@@ -122,16 +122,20 @@ Após iniciar os containers:
   - **Backend API**: [http://localhost/api](http://localhost/api)
   - **Healthcheck da API**: [http://localhost/api/v1/health](http://localhost/api/v1/health)
 
-### 🔑 Credenciais Padrão
+### 🔑 Administrador Inicial
 
-As migrações criam um administrador padrão:
+O administrador inicial não é criado com senha fixa no repositório. Defina `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` no `.env` (veja [.env.example](.env.example)) e execute o seeder:
 
-| Papel         | E-mail            | Senha      |
-| ------------- | ----------------- | ---------- |
-| Administrador | `admin@gmail.com` | `admin123` |
+```bash
+# Em desenvolvimento (--profile dev)
+docker compose exec backend-dev bun run seed
+
+# Em produção (--profile prod)
+docker compose exec backend bun run seed
+```
 
 > [!WARNING]
-> Essa senha é pública. No ambiente implantado, troque-a logo após o primeiro deploy: entre como administrador e altere a senha na tela **Meu Perfil** (`/perfil`).
+> Nunca versione senhas reais no `.env` nem reutilize senhas de exemplo em produção. Caso precise alterar a senha depois, entre como administrador e use a tela **Meu Perfil** (`/perfil`).
 
 ---
 
